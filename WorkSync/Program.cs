@@ -9,6 +9,7 @@ builder.Services.AddControllersWithViews();
 // Register temporary stores
 builder.Services.AddSingleton<UserStore>();
 builder.Services.AddSingleton<LeaveRequestStore>();
+builder.Services.AddSingleton<EmployeeRequestStore>();
 
 // Cookie Authentication
 builder.Services.AddAuthentication(
