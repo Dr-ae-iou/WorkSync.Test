@@ -6,8 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// Register UserStore
+// Register temporary stores
 builder.Services.AddSingleton<UserStore>();
+builder.Services.AddSingleton<LeaveRequestStore>();
 
 // Cookie Authentication
 builder.Services.AddAuthentication(
