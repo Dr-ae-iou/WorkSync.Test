@@ -1,14 +1,25 @@
-﻿@{
+﻿
+@model List<WorkSync.Models.EmployeeRequest>
+
+@{
     Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+
+    var requests = Model ?? new List<WorkSync.Models.EmployeeRequest>();
+
+    var totalRequests = requests.Count;
+    var pendingRequests = requests.Count(r =>
+        string.Equals(r.Status, "Pending", StringComparison.OrdinalIgnoreCase));
+    var approvedRequests = requests.Count(r =>
+        string.Equals(r.Status, "Approved", StringComparison.OrdinalIgnoreCase));
 }
 
 <div class="mb-4">
     <div class="muted-text small mb-2">EMPLOYEE WORKSPACE / MY REQUESTS</div>
     <h1 class="fw-bold">My Requests</h1>
-    <p class="muted-text">Track and manage your leave applications.</p>
+    <p class="muted-text">Track and manage your leave, overtime, and undertime applications.</p>
 </div>
 
-<!-- Request Statistics -->
+<!-- REQUEST STATISTICS -->
 <div class="row g-3 mb-4">
 
     <div class="col-md-4">
@@ -16,7 +27,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="muted-text mb-1">Total Requests</p>
-                    <h3 class="fw-bold mb-0">4</h3>
+                    <h3 class="fw-bold mb-0">@totalRequests</h3>
                 </div>
                 <div class="stat-icon">
                     <i class="bi bi-files"></i>
@@ -30,7 +41,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="muted-text mb-1">Pending</p>
-                    <h3 class="fw-bold mb-0">1</h3>
+                    <h3 class="fw-bold mb-0">@pendingRequests</h3>
                 </div>
                 <div class="stat-icon">
                     <i class="bi bi-hourglass-split"></i>
@@ -44,7 +55,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="muted-text mb-1">Approved</p>
-                    <h3 class="fw-bold mb-0">2</h3>
+                    <h3 class="fw-bold mb-0">@approvedRequests</h3>
                 </div>
                 <div class="stat-icon">
                     <i class="bi bi-check-circle"></i>
@@ -55,27 +66,57 @@
 
 </div>
 
-<!-- Requests Table -->
+<!-- REQUESTS TABLE -->
 <div class="dashboard-card">
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h5 class="fw-bold mb-1">Leave Applications</h5>
+            <h5 class="fw-bold mb-1">All Applications</h5>
             <p class="muted-text mb-0">
-                A record of your submitted leave requests.
+                A complete record of your submitted requests.
             </p>
         </div>
 
-        <a asp-controller="Employee"
-           asp-action="ApplyLeave"
-           class="btn"
-           style="background: var(--pink); color: #24152e; font-weight: 600;">
-            <i class="bi bi-plus-lg me-1"></i>
-            New Request
-        </a>
+        <div class="dropdown">
+            <button class="btn dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    style="background: var(--pink); color: #24152e; font-weight: 600;">
+                <i class="bi bi-plus-lg me-1"></i>
+                New Request
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item"
+                       asp-controller="Employee"
+                       asp-action="ApplyLeave">
+                        <i class="bi bi-calendar-heart me-2"></i>
+                        Apply for Leave
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item"
+                       asp-controller="Employee"
+                       asp-action="ApplyOvertime">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Apply for Overtime
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item"
+                       asp-controller="Employee"
+                       asp-action="ApplyUndertime">
+                        <i class="bi bi-clock me-2"></i>
+                        Apply for Undertime
+                    </a>
+                </li>
+            </ul>
+        </div>
     </div>
 
-    <!-- Filters -->
+    <!-- FILTERS -->
     <div class="row g-3 mb-4">
 
         <div class="col-md-6">
@@ -99,19 +140,19 @@
             <input type="text"
                    id="searchRequest"
                    class="form-control"
-                   placeholder="Search leave type..." />
+                   placeholder="Search leave, overtime, undertime..." />
         </div>
 
     </div>
 
-    <!-- Requests Table -->
+    <!-- REQUESTS TABLE -->
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
                 <tr>
-                    <th>Leave Type</th>
+                    <th>Request Type</th>
                     <th>Date Filed</th>
-                    <th>Leave Period</th>
+                    <th>Request Period</th>
                     <th>Duration</th>
                     <th>Status</th>
                     <th class="text-center">Action</th>
@@ -120,81 +161,98 @@
 
             <tbody id="requestTable">
 
-                <tr data-status="pending">
-                    <td class="fw-semibold">Vacation Leave</td>
-                    <td>Dec 05, 2026</td>
-                    <td>Dec 15 - Dec 16</td>
-                    <td>2 days</td>
-                    <td>
-                        <span class="badge rounded-pill bg-warning text-dark">Pending</span>
-                    </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-secondary"
-                                type="button"
-                                data-bs-toggle="modal"
-                                data-bs-target="#requestDetailsModal"
-                                onclick="window.showRequestDetails('Vacation Leave', 'Dec 05, 2026', 'Dec 15 - Dec 16', '2 days', 'Pending', 'Family vacation.')">
-                            <i class="bi bi-eye"></i>
-                        </button>
-                    </td>
-                </tr>
+                @foreach (var request in requests)
+                {
+                    var requestTitle = request.RequestType == "Leave"
+                        ? request.RequestName
+                        : $"{request.RequestType} - {request.RequestName}";
 
-                <tr data-status="approved">
-                    <td class="fw-semibold">Sick Leave</td>
-                    <td>Nov 20, 2026</td>
-                    <td>Nov 22 - Nov 23</td>
-                    <td>2 days</td>
-                    <td>
-                        <span class="badge rounded-pill bg-success">Approved</span>
-                    </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-secondary"
-                                type="button"
-                                data-bs-toggle="modal"
-                                data-bs-target="#requestDetailsModal"
-                                onclick="window.showRequestDetails('Sick Leave', 'Nov 20, 2026', 'Nov 22 - Nov 23', '2 days', 'Approved', 'Not feeling well.')">
-                            <i class="bi bi-eye"></i>
-                        </button>
-                    </td>
-                </tr>
+                    var period = "Not specified";
+                    var durationText = "Not specified";
 
-                <tr data-status="approved">
-                    <td class="fw-semibold">Vacation Leave</td>
-                    <td>Oct 10, 2026</td>
-                    <td>Oct 15 - Oct 16</td>
-                    <td>2 days</td>
-                    <td>
-                        <span class="badge rounded-pill bg-success">Approved</span>
-                    </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-secondary"
-                                type="button"
-                                data-bs-toggle="modal"
-                                data-bs-target="#requestDetailsModal"
-                                onclick="window.showRequestDetails('Vacation Leave', 'Oct 10, 2026', 'Oct 15 - Oct 16', '2 days', 'Approved', 'Personal vacation.')">
-                            <i class="bi bi-eye"></i>
-                        </button>
-                    </td>
-                </tr>
+                    if (request.RequestType == "Leave")
+                    {
+                        if (request.StartDate.HasValue && request.EndDate.HasValue)
+                        {
+                            period = request.StartDate.Value.Date == request.EndDate.Value.Date
+                                ? request.StartDate.Value.ToString("MMM dd, yyyy")
+                                : $"{request.StartDate.Value:MMM dd} - {request.EndDate.Value:MMM dd, yyyy}";
+                        }
 
-                <tr data-status="rejected">
-                    <td class="fw-semibold">Emergency Leave</td>
-                    <td>Sep 02, 2026</td>
-                    <td>Sep 05 - Sep 05</td>
-                    <td>1 day</td>
-                    <td>
-                        <span class="badge rounded-pill bg-danger">Rejected</span>
-                    </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-secondary"
-                                type="button"
-                                data-bs-toggle="modal"
-                                data-bs-target="#requestDetailsModal"
-                                onclick="window.showRequestDetails('Emergency Leave', 'Sep 02, 2026', 'Sep 05 - Sep 05', '1 day', 'Rejected', 'Personal emergency.')">
-                            <i class="bi bi-eye"></i>
-                        </button>
-                    </td>
-                </tr>
+                        if (request.DurationDays.HasValue)
+                        {
+                            durationText = $"{request.DurationDays.Value} day(s)";
+                        }
+                    }
+                    else
+                    {
+                        if (request.RequestDate.HasValue)
+                        {
+                            period = request.RequestDate.Value.ToString("MMM dd, yyyy");
+                        }
+
+                        if (request.StartTime.HasValue && request.EndTime.HasValue)
+                        {
+                            period += $" ({request.StartTime.Value:hh\\:mm} - {request.EndTime.Value:hh\\:mm})";
+                        }
+
+                        if (request.DurationMinutes.HasValue)
+                        {
+                            var hours = request.DurationMinutes.Value / 60;
+                            var minutes = request.DurationMinutes.Value % 60;
+
+                            durationText = hours > 0
+                                ? $"{hours} hr {minutes} min"
+                                : $"{minutes} min";
+                        }
+                    }
+
+                    var statusClass = request.Status.ToLowerInvariant() switch
+                    {
+                        "pending" => "bg-warning text-dark",
+                        "approved" => "bg-success",
+                        "rejected" => "bg-danger",
+                        _ => "bg-secondary"
+                    };
+
+                    <tr data-status="@request.Status.ToLowerInvariant()"
+                        data-search="@($"{request.RequestType} {request.RequestName}".ToLowerInvariant())">
+
+                        <td class="fw-semibold">
+                            @requestTitle
+                            <div class="small muted-text">
+                                @request.RequestType Request
+                            </div>
+                        </td>
+
+                        <td>@request.FiledDate.ToString("MMM dd, yyyy")</td>
+
+                        <td>@period</td>
+
+                        <td>@durationText</td>
+
+                        <td>
+                            <span class="badge rounded-pill @statusClass">
+                                @request.Status
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#requestDetailsModal"
+                                    data-type="@requestTitle"
+                                    data-filed="@request.FiledDate.ToString("MMM dd, yyyy")"
+                                    data-period="@period"
+                                    data-duration="@durationText"
+                                    data-status="@request.Status"
+                                    data-reason="@request.Reason">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
 
             </tbody>
         </table>
@@ -205,13 +263,22 @@
         <p class="muted-text mt-2 mb-0">No matching requests found.</p>
     </div>
 
-    <p class="muted-text small mb-0">
-        Showing sample requests for interface development.
-    </p>
+    @if (requests.Count == 0)
+    {
+        <p class="muted-text small mb-0">
+            You haven't submitted any requests yet.
+        </p>
+    }
+    else
+    {
+        <p class="muted-text small mb-0">
+            Showing @totalRequests submitted request(s).
+        </p>
+    }
 
 </div>
 
-<!-- Request Details Modal -->
+<!-- REQUEST DETAILS MODAL -->
 <div class="modal fade" id="requestDetailsModal" tabindex="-1"
      aria-labelledby="requestDetailsTitle" aria-hidden="true">
 
@@ -232,7 +299,7 @@
             <div class="modal-body">
 
                 <div class="mb-3">
-                    <small class="muted-text">Leave Type</small>
+                    <small class="muted-text">Request Type</small>
                     <p class="fw-semibold mb-0" id="detailType"></p>
                 </div>
 
@@ -242,7 +309,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <small class="muted-text">Leave Period</small>
+                    <small class="muted-text">Request Period</small>
                     <p class="fw-semibold mb-0" id="detailPeriod"></p>
                 </div>
 
@@ -274,7 +341,6 @@
         </div>
     </div>
 </div>
-
 
 @section Styles {
     <link rel="stylesheet"

@@ -15,7 +15,7 @@
 
     <div class="row g-4">
 
-        <!-- APPLICATION FORM -->
+        <!-- OVERTIME APPLICATION FORM -->
         <div class="col-lg-8">
             <div class="dashboard-card">
 
@@ -26,50 +26,129 @@
                     <div>
                         <h5 class="fw-bold mb-1">Overtime Application</h5>
                         <p class="muted-text small mb-0">
-                            Provide the details of your overtime work.
+                            Complete your overtime request details.
                         </p>
                     </div>
                 </div>
 
-                <form id="overtimeForm">
+                <hr class="opacity-25 mb-4" />
 
-                    <div class="mb-3">
-                        <label for="overtimeDate" class="form-label">Overtime Date</label>
-                        <input type="date" class="form-control" id="overtimeDate" required>
-                    </div>
+                <form id="overtimeForm"
+                      method="post"
+                      asp-controller="Employee"
+                      asp-action="ApplyOvertime">
 
-                    <div class="row g-3 mb-3">
-                        <div class="col-md-6">
-                            <label for="startTime" class="form-label">Start Time</label>
-                            <input type="time" class="form-control" id="startTime" required>
-                        </div>
+                    @Html.AntiForgeryToken()
 
-                        <div class="col-md-6">
-                            <label for="endTime" class="form-label">End Time</label>
-                            <input type="time" class="form-control" id="endTime" required>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="duration" class="form-label">Total Overtime Hours</label>
-                        <input type="text" class="form-control" id="duration"
-                               placeholder="Automatically calculated" readonly>
-                    </div>
-
+                    <!-- OVERTIME DATE -->
                     <div class="mb-4">
-                        <label for="reason" class="form-label">Reason for Overtime</label>
-                        <textarea class="form-control" id="reason" rows="3"
-                                  placeholder="Explain why you need to work overtime..."
-                                  required></textarea>
+                        <label for="overtimeDate" class="form-label fw-semibold">
+                            Overtime Date <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="overtimeDate"
+                               name="RequestDate"
+                               required />
+
+                        <small class="muted-text">
+                            Select the date you will be working overtime.
+                        </small>
                     </div>
 
-                    <div class="d-flex justify-content-end gap-2">
+                    <!-- START AND END TIMES -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+                            <label for="startTime" class="form-label fw-semibold">
+                                Start Time <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="time"
+                                   class="form-control"
+                                   id="startTime"
+                                   name="StartTime"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="endTime" class="form-label fw-semibold">
+                                End Time <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="time"
+                                   class="form-control"
+                                   id="endTime"
+                                   name="EndTime"
+                                   required />
+                        </div>
+
+                    </div>
+
+                    <!-- CALCULATED OVERTIME HOURS -->
+                    <div class="mb-4">
+                        <div class="duration-panel">
+
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-clock pink-text"></i>
+
+                                <span class="fw-semibold">
+                                    Calculated Overtime Hours:
+                                </span>
+
+                                <span id="overtimeDuration" class="pink-text">
+                                    Not selected
+                                </span>
+                            </div>
+
+                            <small class="muted-text">
+                                Overtime hours are automatically calculated
+                                based on your selected start and end times.
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <!-- REASON -->
+                    <div class="mb-4">
+                        <label for="overtimeReason" class="form-label fw-semibold">
+                            Reason for Overtime <span class="text-danger">*</span>
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="overtimeReason"
+                                  name="Reason"
+                                  rows="4"
+                                  minlength="10"
+                                  maxlength="500"
+                                  placeholder="Please explain why you need to work overtime..."
+                                  required></textarea>
+
+                        <div class="d-flex justify-content-between mt-1">
+                            <small class="muted-text">
+                                Provide a brief explanation (at least 10 characters).
+                            </small>
+
+                            <small class="muted-text">
+                                <span id="overtimeCharacterCount">0</span>/500
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
                         <button type="reset" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
                             Clear Form
                         </button>
+
                         <button type="submit" class="primary-action">
-                            <i class="bi bi-send"></i> Submit Request
+                            <i class="bi bi-send"></i>
+                            Submit Request
                         </button>
+
                     </div>
 
                 </form>
@@ -78,171 +157,343 @@
 
         <!-- INFORMATION PANEL -->
         <div class="col-lg-4">
+
+            <!-- APPLICATION GUIDELINES -->
             <div class="dashboard-card mb-3">
+
                 <h5 class="fw-bold mb-3">
                     <i class="bi bi-info-circle pink-text me-2"></i>
                     Application Guidelines
                 </h5>
 
                 <ul class="muted-text small ps-3 mb-0">
-                    <li class="mb-2">Select the correct date of your overtime work.</li>
-                    <li class="mb-2">Provide the actual start and end times.</li>
-                    <li class="mb-2">Explain why additional working hours are needed.</li>
-                    <li>Wait for your manager to review your request.</li>
+                    <li class="mb-2">
+                        Select the correct date of your overtime work.
+                    </li>
+
+                    <li class="mb-2">
+                        Provide the actual start and end times.
+                    </li>
+
+                    <li class="mb-2">
+                        Explain why additional working hours are needed.
+                    </li>
+
+                    <li>
+                        Review your application before submitting.
+                    </li>
                 </ul>
+
             </div>
 
+            <!-- REQUEST STATUS -->
             <div class="dashboard-card">
+
                 <h6 class="fw-bold mb-2">
                     <i class="bi bi-hourglass-split pink-text me-2"></i>
                     Request Status
                 </h6>
+
                 <p class="muted-text small mb-0">
-                    After submission, you can monitor your overtime application's
-                    approval status in My Requests.
+                    After submission, you can monitor your overtime
+                    application's approval status in My Requests.
                 </p>
+
             </div>
+
         </div>
 
     </div>
 </div>
-    
+
+
+<!-- SUBMIT CONFIRMATION MODAL -->
+<div class="modal fade" id="overtimeSubmitModal" tabindex="-1"
+     aria-labelledby="overtimeSubmitTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content confirmation-modal">
+
+            <div class="modal-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-send pink-text fs-5"></i>
+
+                    <h5 class="modal-title fw-bold" id="overtimeSubmitTitle">
+                        Confirm Overtime Request
+                    </h5>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-2">
+                    Are you sure you want to submit your overtime application?
+                </p>
+
+                <p class="muted-text small mb-0">
+                    Please review your information before continuing.
+                    Your application will be sent to your manager for approval.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        id="confirmOvertimeSubmit"
+                        class="confirmation-primary-btn">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Yes, Submit
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- DISCARD CHANGES MODAL -->
+<div class="modal fade" id="overtimeDiscardModal" tabindex="-1"
+     aria-labelledby="overtimeDiscardTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content confirmation-modal">
+
+            <div class="modal-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-circle pink-text fs-5"></i>
+
+                    <h5 class="modal-title fw-bold" id="overtimeDiscardTitle">
+                        Discard Your Changes?
+                    </h5>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-2">
+                    You have an unfinished overtime application.
+                </p>
+
+                <p class="muted-text small mb-0">
+                    Are you sure you want to leave this page?
+                    Your unsaved changes will be discarded.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Keep Editing
+                </button>
+
+                <button type="button"
+                        id="confirmOvertimeDiscard"
+                        class="confirmation-danger-btn">
+                    <i class="bi bi-trash3 me-1"></i>
+                    Discard
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 @section Styles {
     <style>
-        .form-control {
-            background: #241533;
-            border: 1px solid rgba(255,255,255,.13);
-            color: #fff !important;
+
+        /* WHITE FORM INPUTS */
+
+        #overtimeForm .form-control {
+            background-color: #ffffff;
+            color: #30243a;
+            border: 1px solid #ded3e5;
             border-radius: 10px;
             padding: 11px 13px;
         }
 
-        .form-control:focus {
-            background: #241533;
-            color: #fff !important;
-            border-color: #f0a5cf;
-            box-shadow: 0 0 0 .2rem rgba(240,165,207,.15);
-        }
+            #overtimeForm .form-control:focus {
+                background-color: #ffffff;
+                color: #30243a;
+                border-color: #f0a5cf;
+                box-shadow: 0 0 0 .2rem rgba(240,165,207,.2);
+            }
 
-        .form-control::placeholder {
-            color: #9e8aa9;
-        }
+            #overtimeForm .form-control::placeholder {
+                color: #77717d;
+            }
 
-        .form-label {
-            font-weight: 600;
+        #overtimeForm .form-label {
             margin-bottom: 8px;
         }
 
         /* DATE AND TIME INPUTS */
 
-        .form-control[type="date"],
-        .form-control[type="time"] {
+        #overtimeForm input[type="date"],
+        #overtimeForm input[type="time"] {
             color-scheme: light;
-            color: #fff !important;
         }
 
-        .form-control[type="date"]::-webkit-calendar-picker-indicator,
-        .form-control[type="time"]::-webkit-calendar-picker-indicator {
-            opacity: 1;
-            cursor: pointer;
-            filter: none;
+        /* DURATION PANEL */
+
+        .duration-panel {
+            background: rgba(240,165,207,.09);
+            border-radius: 12px;
+            padding: 17px 19px;
         }
 
         /* LIGHT MODE */
 
-        body.light-mode .form-control,
-        body.light-mode .form-control:focus {
-            background: #fff;
-            color: #30243a !important;
+        body.light-mode #overtimeForm .form-control,
+        body.light-mode #overtimeForm .form-control:focus {
+            background-color: #ffffff;
+            color: #30243a;
             border-color: #e5d7ec;
         }
 
-        body.light-mode .form-control::placeholder {
-            color: #806f89;
+        body.light-mode .duration-panel {
+            background: #f8edf5;
         }
 
-        body.light-mode .form-control[type="date"],
-        body.light-mode .form-control[type="time"] {
-            color-scheme: light;
+        /* =================================
+                   OVERTIME - CONFIRMATION MODALS
+                ================================= */
+
+        .confirmation-modal {
+            background-color: #2b1b3d !important;
+            color: #fff9ff !important;
+            border: 1px solid #704b82 !important;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
         }
+
+            .confirmation-modal .modal-header,
+            .confirmation-modal .modal-body,
+            .confirmation-modal .modal-footer {
+                background-color: #2b1b3d !important;
+                color: #fff9ff !important;
+            }
+
+            .confirmation-modal .modal-title {
+                color: #f0a5cf !important;
+            }
+
+            .confirmation-modal .modal-body p {
+                color: #fff9ff;
+            }
+
+            .confirmation-modal .modal-body .muted-text {
+                color: #c8b6d2 !important;
+            }
+
+            .confirmation-modal .modal-header {
+                border-bottom: 1px solid #51365f;
+                padding: 20px 22px;
+            }
+
+            .confirmation-modal .modal-body {
+                padding: 22px;
+            }
+
+            .confirmation-modal .modal-footer {
+                border-top: 1px solid #51365f;
+                padding: 16px 22px;
+            }
+
+            .confirmation-modal .btn-close {
+                filter: invert(1);
+                opacity: 1;
+            }
+
+        /* PRIMARY BUTTON */
+
+        .confirmation-primary-btn {
+            background-color: #f0a5cf;
+            color: #24152e;
+            border: 1px solid #f0a5cf;
+            border-radius: 9px;
+            padding: 9px 17px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+            .confirmation-primary-btn:hover {
+                background-color: #ffd0e8;
+                border-color: #ffd0e8;
+                color: #24152e;
+            }
+
+        /* DANGER BUTTON */
+
+        .confirmation-danger-btn {
+            background-color: #c65b79;
+            color: #ffffff;
+            border: 1px solid #c65b79;
+            border-radius: 9px;
+            padding: 9px 17px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+            .confirmation-danger-btn:hover {
+                background-color: #df7592;
+                border-color: #df7592;
+                color: #ffffff;
+            }
+
+        /* LIGHT MODE MODALS */
+
+        body.light-mode .confirmation-modal,
+        body.light-mode .confirmation-modal .modal-header,
+        body.light-mode .confirmation-modal .modal-body,
+        body.light-mode .confirmation-modal .modal-footer {
+            background-color: #fffaff !important;
+            color: #30243a !important;
+        }
+
+            body.light-mode .confirmation-modal .modal-title {
+                color: #a64f83 !important;
+            }
+
+            body.light-mode .confirmation-modal .modal-body p {
+                color: #30243a !important;
+            }
+
+            body.light-mode .confirmation-modal .modal-body .muted-text {
+                color: #806f89 !important;
+            }
+
+            body.light-mode .confirmation-modal .modal-header {
+                border-bottom: 1px solid #eaddeb;
+            }
+
+            body.light-mode .confirmation-modal .modal-footer {
+                border-top: 1px solid #eaddeb;
+            }
+
+            body.light-mode .confirmation-modal .btn-close {
+                filter: none;
+            }
+
     </style>
 }
 
 @section Scripts {
-    <script>
-       
-        function getRequiredInput(id: string): HTMLInputElement {
-            const element = document.getElementById(id);
-
-            if (!(element instanceof HTMLInputElement)) {
-                throw new Error(`Input element '${id}' was not found.`);
-            }
-
-            return element;
-        }
-
-        function getRequiredForm(id: string): HTMLFormElement {
-            const element = document.getElementById(id);
-
-            if (!(element instanceof HTMLFormElement)) {
-                throw new Error(`Form element '${id}' was not found.`);
-            }
-
-            return element;
-        }
-
-        const startInput = getRequiredInput("startTime");
-        const endInput = getRequiredInput("endTime");
-        const durationInput = getRequiredInput("duration");
-        const overtimeForm = getRequiredForm("overtimeForm");
-
-        function calculateDuration() {
-            const startValue = startInput.value;
-            const endValue = endInput.value;
-
-            if (!startValue || !endValue) {
-                durationInput.value = "";
-                return;
-            }
-
-            const [startHour, startMinute] = startValue.split(":").map(Number);
-            const [endHour, endMinute] = endValue.split(":").map(Number);
-
-            const start = startHour * 60 + startMinute;
-            const end = endHour * 60 + endMinute;
-
-            if (end <= start) {
-                durationInput.value = "End time must be later";
-                return;
-            }
-
-            const hours = (end - start) / 60;
-            durationInput.value = `${hours.toFixed(2)} hours`;
-        }
-
-        startInput.addEventListener("change", calculateDuration);
-        endInput.addEventListener("change", calculateDuration);
-
-        overtimeForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            if (!overtimeForm.checkValidity()) {
-                overtimeForm.reportValidity();
-                return;
-            }
-
-            if (!durationInput.value ||
-                durationInput.value.includes("later")) {
-                alert("Please enter a valid overtime time range.");
-                return;
-            }
-
-            alert("The overtime form is ready. We will connect submission to temporary storage next.");
-        });
-
-        overtimeForm.addEventListener("reset", function () {
-            durationInput.value = "";
-        });
-
-    </script>
+    <script src="~/js/applyovertime.js" asp-append-version="true"></script>
 }
