@@ -1,10 +1,9 @@
 ﻿@{
-    ViewData["Title"] = "My Requests";
-    ViewData["ActivePage"] = "MyRequests";
     Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
 }
 
 <div class="mb-4">
+    <div class="muted-text small mb-2">EMPLOYEE WORKSPACE / MY REQUESTS</div>
     <h1 class="fw-bold">My Requests</h1>
     <p class="muted-text">Track and manage your leave applications.</p>
 </div>
@@ -134,7 +133,7 @@
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#requestDetailsModal"
-                                onclick="showRequestDetails('Vacation Leave', 'Dec 05, 2026', 'Dec 15 - Dec 16', '2 days', 'Pending', 'Family vacation.')">
+                                onclick="window.showRequestDetails('Vacation Leave', 'Dec 05, 2026', 'Dec 15 - Dec 16', '2 days', 'Pending', 'Family vacation.')">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -153,7 +152,7 @@
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#requestDetailsModal"
-                                onclick="showRequestDetails('Sick Leave', 'Nov 20, 2026', 'Nov 22 - Nov 23', '2 days', 'Approved', 'Not feeling well.')">
+                                onclick="window.showRequestDetails('Sick Leave', 'Nov 20, 2026', 'Nov 22 - Nov 23', '2 days', 'Approved', 'Not feeling well.')">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -172,7 +171,7 @@
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#requestDetailsModal"
-                                onclick="showRequestDetails('Vacation Leave', 'Oct 10, 2026', 'Oct 15 - Oct 16', '2 days', 'Approved', 'Personal vacation.')">
+                                onclick="window.showRequestDetails('Vacation Leave', 'Oct 10, 2026', 'Oct 15 - Oct 16', '2 days', 'Approved', 'Personal vacation.')">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -191,7 +190,7 @@
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#requestDetailsModal"
-                                onclick="showRequestDetails('Emergency Leave', 'Sep 02, 2026', 'Sep 05 - Sep 05', '1 day', 'Rejected', 'Personal emergency.')">
+                                onclick="window.showRequestDetails('Emergency Leave', 'Sep 02, 2026', 'Sep 05 - Sep 05', '1 day', 'Rejected', 'Personal emergency.')">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>

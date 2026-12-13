@@ -1,4 +1,6 @@
 ﻿
+console.log("WorkSync My Requests JavaScript loaded!");
+
 document.addEventListener("DOMContentLoaded", function () {
     const statusFilter = document.getElementById("statusFilter");
     const searchInput = document.getElementById("searchRequest");
@@ -15,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // FILTER AND SEARCH REQUESTS
     function filterRequests() {
         const selectedStatus = statusFilter.value.toLowerCase();
         const searchText = searchInput.value.toLowerCase();
@@ -37,7 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 selectedStatus === "all" ||
                 selectedStatus === rowStatus;
 
-            const matchesSearch = leaveType.includes(searchText);
+            const matchesSearch =
+                leaveType.includes(searchText);
 
             if (matchesStatus && matchesSearch) {
                 row.style.display = "";
@@ -50,19 +54,20 @@ document.addEventListener("DOMContentLoaded", function () {
         noRequests.classList.toggle("d-none", visibleCount > 0);
     }
 
+    // EVENT LISTENERS
     statusFilter.addEventListener("change", filterRequests);
     searchInput.addEventListener("input", filterRequests);
 });
 
-/**
- * @param {string} type
- * @param {string} filed
- * @param {string} period
- * @param {string} duration
- * @param {string} status
- * @param {string} reason
- */
-function showRequestDetails(type, filed, period, duration, status, reason) {
+// SHOW REQUEST DETAILS
+window.showRequestDetails = function (
+    type,
+    filed,
+    period,
+    duration,
+    status,
+    reason
+) {
     const details = {
         detailType: type,
         detailFiled: filed,
@@ -79,4 +84,4 @@ function showRequestDetails(type, filed, period, duration, status, reason) {
             element.textContent = value;
         }
     });
-}
+};
