@@ -1,171 +1,200 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Apply for Undertime";
     ViewData["ActivePage"] = "ApplyUndertime";
     Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
 }
 
-@section Styles {
-    <style>
-        .undertime-page {
-            background: #382143;
-            color: #fff;
-            padding: 28px;
-            border-radius: 16px;
-        }
+<div class="container-fluid p-0">
 
-        .undertime-page .muted-text {
-            color: #d0bed9;
-        }
-
-        .undertime-page .form-label {
-            color: #fff;
-            font-weight: 600;
-        }
-
-        .undertime-page .form-control,
-        .undertime-page .form-select {
-            background-color: #fff;
-            color: #29232e;
-            border: 1px solid #e5dce9;
-            border-radius: 9px;
-            padding: 12px 14px;
-        }
-
-        .undertime-page .form-control:focus,
-        .undertime-page .form-select:focus {
-            border-color: #e99acb;
-            box-shadow: 0 0 0 3px rgba(233, 154, 203, .2);
-        }
-
-        .undertime-page textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        .undertime-info {
-            background: #c9f2f8;
-            color: #155966;
-            padding: 16px;
-            border-radius: 9px;
-        }
-
-        .undertime-info i {
-            font-size: 20px;
-        }
-
-        .undertime-btn {
-            background: #e99acb;
-            color: #382143;
-            border: none;
-            border-radius: 9px;
-            padding: 11px 20px;
-            font-weight: 700;
-        }
-
-        .undertime-btn:hover {
-            background: #f2b5da;
-            color: #382143;
-        }
-
-        .undertime-clear {
-            border: 1px solid #a58cae;
-            color: #d0bed9;
-            background: transparent;
-            border-radius: 9px;
-            padding: 11px 20px;
-        }
-
-        .undertime-clear:hover {
-            background: #50345d;
-            color: #fff;
-        }
-
-        .undertime-page .required {
-            color: #ff729e;
-        }
-
-       @@media (max-width: 576px) {
-    .undertime-page {
-        padding: 18px;
-    }
-
-        }
-    </style>
-}
-
-<div class="undertime-page">
-
-    <div class="mb-4">
-        <div class="small muted-text mb-2">EMPLOYEE WORKSPACE</div>
-        <h2 class="fw-bold">
-            Apply for <span style="color:#efa5d1;">Undertime</span>
-        </h2>
-        <p class="muted-text">
-            Submit a request if you need to leave work earlier than your scheduled time.
+    <!-- PAGE HEADING -->
+    <section class="mb-4">
+        <div class="muted-text small mb-2">EMPLOYEE WORKSPACE / UNDERTIME</div>
+        <h1 class="fw-bold">Apply for <span class="pink-text">Undertime</span></h1>
+        <p class="muted-text mb-0">
+            Submit a request for late arrival or early departure.
         </p>
-    </div>
+    </section>
 
-    <form>
-        <div class="row g-3">
+    <div class="row g-4">
 
-            <div class="col-md-6">
-                <label class="form-label">Request Date <span class="required">*</span></label>
-                <input type="date" class="form-control" required />
-            </div>
+        <!-- APPLICATION FORM -->
+        <div class="col-lg-8">
+            <div class="dashboard-card">
 
-            <div class="col-md-6">
-                <label class="form-label">Scheduled End Time <span class="required">*</span></label>
-                <input type="time" class="form-control" required />
-            </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Requested Departure Time <span class="required">*</span></label>
-                <input type="time" class="form-control" required />
-            </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Total Undertime Hours <span class="required">*</span></label>
-                <input type="number" class="form-control" min="0.5" step="0.5"
-                       placeholder="Enter number of hours" required />
-            </div>
-
-            <div class="col-12 mt-4">
-                <label class="form-label">Reason for Undertime <span class="required">*</span></label>
-                <textarea class="form-control"
-                          maxlength="500"
-                          placeholder="Please explain why you are requesting undertime..."
-                          required></textarea>
-                <div class="d-flex justify-content-between mt-2 muted-text small">
-                    <span>Provide a brief explanation (at least 10 characters).</span>
-                    <span>0/500</span>
-                </div>
-            </div>
-
-            <div class="col-12 mt-4">
-                <div class="undertime-info">
-                    <div class="fw-bold">
-                        <i class="bi bi-info-circle-fill me-2"></i>
-                        Before submitting
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="stat-icon">
+                        <i class="bi bi-clock"></i>
                     </div>
-                    <div class="mt-1">
-                        Please review your information. Your application will be subject to manager approval.
+                    <div>
+                        <h5 class="fw-bold mb-1">Undertime Application</h5>
+                        <p class="muted-text small mb-0">
+                            Provide the details of your undertime request.
+                        </p>
                     </div>
                 </div>
+
+                <hr class="opacity-25 mb-4" />
+
+                <form id="undertimeForm">
+
+                    <div class="mb-4">
+                        <label for="undertimeType" class="form-label fw-semibold">
+                            Undertime Type <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select" id="undertimeType" required>
+                            <option value="">Select undertime type</option>
+                            <option value="Late Arrival">Late Arrival</option>
+                            <option value="Early Departure">Early Departure</option>
+                        </select>
+                        <small class="muted-text">
+                            Choose the type of undertime you are requesting.
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="undertimeDate" class="form-label fw-semibold">
+                            Undertime Date <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control"
+                               id="undertimeDate" required />
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="startTime" class="form-label fw-semibold">
+                                Actual / Expected Time <span class="text-danger">*</span>
+                            </label>
+                            <input type="time" class="form-control"
+                                   id="startTime" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="endTime" class="form-label fw-semibold">
+                                Scheduled Time <span class="text-danger">*</span>
+                            </label>
+                            <input type="time" class="form-control"
+                                   id="endTime" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="duration" class="form-label fw-semibold">
+                            Total Undertime
+                        </label>
+                        <input type="text" class="form-control"
+                               id="duration"
+                               placeholder="Automatically calculated"
+                               readonly />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reason" class="form-label fw-semibold">
+                            Reason for Undertime <span class="text-danger">*</span>
+                        </label>
+                        <textarea class="form-control"
+                                  id="reason"
+                                  rows="4"
+                                  minlength="10"
+                                  maxlength="500"
+                                  placeholder="Explain why you need to arrive late or leave early..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="alert alert-info d-flex gap-2 align-items-start">
+                        <i class="bi bi-info-circle-fill mt-1"></i>
+                        <div>
+                            <strong>Before submitting</strong>
+                            <p class="mb-0">
+                                Review your selected undertime type, schedule,
+                                and reason before submitting your application.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="reset" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="primary-action">
+                            <i class="bi bi-send"></i>
+                            Submit Request
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- INFORMATION PANEL -->
+        <div class="col-lg-4">
+
+            <div class="dashboard-card mb-3">
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-info-circle pink-text me-2"></i>
+                    Application Guidelines
+                </h5>
+
+                <ul class="muted-text small ps-3 mb-0">
+                    <li class="mb-2">
+                        Select whether you will arrive late or leave early.
+                    </li>
+                    <li class="mb-2">
+                        Choose the correct date of your undertime.
+                    </li>
+                    <li class="mb-2">
+                        Provide the actual and scheduled times.
+                    </li>
+                    <li>
+                        Explain the reason for your request.
+                    </li>
+                </ul>
             </div>
 
-            <div class="col-12 d-flex justify-content-end gap-2 mt-4">
-                <button type="reset" class="undertime-clear">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>
-                    Clear Form
-                </button>
+            <div class="dashboard-card">
+                <h6 class="fw-bold mb-2">
+                    <i class="bi bi-hourglass-split pink-text me-2"></i>
+                    Request Status
+                </h6>
 
-                <button type="submit" class="undertime-btn">
-                    <i class="bi bi-send me-1"></i>
-                    Submit Request
-                </button>
+                <p class="muted-text small mb-0">
+                    You can monitor your undertime application's
+                    approval status in My Requests.
+                </p>
             </div>
 
         </div>
-    </form>
+    </div>
 </div>
+
+@section Styles {
+    <style>
+        #undertimeForm .form-control,
+        #undertimeForm .form-select {
+            background: #fff;
+            color: #30243a;
+            border: 1px solid #ded3e5;
+            border-radius: 10px;
+            padding: 11px 13px;
+        }
+
+            #undertimeForm .form-control:focus,
+            #undertimeForm .form-select:focus {
+                background: #fff;
+                color: #30243a;
+                border-color: #f0a5cf;
+                box-shadow: 0 0 0 .2rem rgba(240,165,207,.2);
+            }
+
+            #undertimeForm .form-control::placeholder {
+                color: #77717d;
+            }
+
+        #undertimeForm .form-label {
+            margin-bottom: 8px;
+        }
+    </style>
+}

@@ -1,5 +1,250 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Apply for Overtime";
+    ViewData["ActivePage"] = "ApplyOvertime";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- PAGE HEADING -->
+    <section class="mb-4">
+        <div class="muted-text small mb-2">EMPLOYEE WORKSPACE / OVERTIME</div>
+        <h1 class="fw-bold">Apply for <span class="pink-text">Overtime</span></h1>
+        <p class="muted-text mb-0">
+            Submit a request for additional working hours.
+        </p>
+    </section>
+
+    <div class="row g-4">
+
+        <!-- APPLICATION FORM -->
+        <div class="col-lg-8">
+            <div class="dashboard-card">
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="stat-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Overtime Application</h5>
+                        <p class="muted-text small mb-0">
+                            Provide the details of your overtime work.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="overtimeForm">
+
+                    <div class="mb-3">
+                        <label for="overtimeDate" class="form-label">Overtime Date</label>
+                        <input type="date" class="form-control" id="overtimeDate" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="startTime" class="form-label">Start Time</label>
+                            <input type="time" class="form-control" id="startTime" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="endTime" class="form-label">End Time</label>
+                            <input type="time" class="form-control" id="endTime" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Total Overtime Hours</label>
+                        <input type="text" class="form-control" id="duration"
+                               placeholder="Automatically calculated" readonly>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reason" class="form-label">Reason for Overtime</label>
+                        <textarea class="form-control" id="reason" rows="3"
+                                  placeholder="Explain why you need to work overtime..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="reset" class="btn btn-outline-secondary">
+                            Clear Form
+                        </button>
+                        <button type="submit" class="primary-action">
+                            <i class="bi bi-send"></i> Submit Request
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- INFORMATION PANEL -->
+        <div class="col-lg-4">
+            <div class="dashboard-card mb-3">
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-info-circle pink-text me-2"></i>
+                    Application Guidelines
+                </h5>
+
+                <ul class="muted-text small ps-3 mb-0">
+                    <li class="mb-2">Select the correct date of your overtime work.</li>
+                    <li class="mb-2">Provide the actual start and end times.</li>
+                    <li class="mb-2">Explain why additional working hours are needed.</li>
+                    <li>Wait for your manager to review your request.</li>
+                </ul>
+            </div>
+
+            <div class="dashboard-card">
+                <h6 class="fw-bold mb-2">
+                    <i class="bi bi-hourglass-split pink-text me-2"></i>
+                    Request Status
+                </h6>
+                <p class="muted-text small mb-0">
+                    After submission, you can monitor your overtime application's
+                    approval status in My Requests.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+    
+@section Styles {
+    <style>
+        .form-control {
+            background: #241533;
+            border: 1px solid rgba(255,255,255,.13);
+            color: #fff !important;
+            border-radius: 10px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus {
+            background: #241533;
+            color: #fff !important;
+            border-color: #f0a5cf;
+            box-shadow: 0 0 0 .2rem rgba(240,165,207,.15);
+        }
+
+        .form-control::placeholder {
+            color: #9e8aa9;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* DATE AND TIME INPUTS */
+
+        .form-control[type="date"],
+        .form-control[type="time"] {
+            color-scheme: light;
+            color: #fff !important;
+        }
+
+        .form-control[type="date"]::-webkit-calendar-picker-indicator,
+        .form-control[type="time"]::-webkit-calendar-picker-indicator {
+            opacity: 1;
+            cursor: pointer;
+            filter: none;
+        }
+
+        /* LIGHT MODE */
+
+        body.light-mode .form-control,
+        body.light-mode .form-control:focus {
+            background: #fff;
+            color: #30243a !important;
+            border-color: #e5d7ec;
+        }
+
+        body.light-mode .form-control::placeholder {
+            color: #806f89;
+        }
+
+        body.light-mode .form-control[type="date"],
+        body.light-mode .form-control[type="time"] {
+            color-scheme: light;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+       
+        function getRequiredInput(id: string): HTMLInputElement {
+            const element = document.getElementById(id);
+
+            if (!(element instanceof HTMLInputElement)) {
+                throw new Error(`Input element '${id}' was not found.`);
+            }
+
+            return element;
+        }
+
+        function getRequiredForm(id: string): HTMLFormElement {
+            const element = document.getElementById(id);
+
+            if (!(element instanceof HTMLFormElement)) {
+                throw new Error(`Form element '${id}' was not found.`);
+            }
+
+            return element;
+        }
+
+        const startInput = getRequiredInput("startTime");
+        const endInput = getRequiredInput("endTime");
+        const durationInput = getRequiredInput("duration");
+        const overtimeForm = getRequiredForm("overtimeForm");
+
+        function calculateDuration() {
+            const startValue = startInput.value;
+            const endValue = endInput.value;
+
+            if (!startValue || !endValue) {
+                durationInput.value = "";
+                return;
+            }
+
+            const [startHour, startMinute] = startValue.split(":").map(Number);
+            const [endHour, endMinute] = endValue.split(":").map(Number);
+
+            const start = startHour * 60 + startMinute;
+            const end = endHour * 60 + endMinute;
+
+            if (end <= start) {
+                durationInput.value = "End time must be later";
+                return;
+            }
+
+            const hours = (end - start) / 60;
+            durationInput.value = `${hours.toFixed(2)} hours`;
+        }
+
+        startInput.addEventListener("change", calculateDuration);
+        endInput.addEventListener("change", calculateDuration);
+
+        overtimeForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!overtimeForm.checkValidity()) {
+                overtimeForm.reportValidity();
+                return;
+            }
+
+            if (!durationInput.value ||
+                durationInput.value.includes("later")) {
+                alert("Please enter a valid overtime time range.");
+                return;
+            }
+
+            alert("The overtime form is ready. We will connect submission to temporary storage next.");
+        });
+
+        overtimeForm.addEventListener("reset", function () {
+            durationInput.value = "";
+        });
+
+    </script>
 }
