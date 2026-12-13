@@ -38,13 +38,6 @@
             </a>
 
             <a asp-controller="Employee"
-               asp-action="ApplyLeave"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyLeave" ? "active" : "")">
-                <i class="bi bi-calendar-plus"></i>
-                Apply for Leave
-            </a>
-
-            <a asp-controller="Employee"
                asp-action="MyRequests"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyRequests" ? "active" : "")">
                 <i class="bi bi-file-earmark-text"></i>
@@ -52,17 +45,24 @@
             </a>
 
             <a asp-controller="Employee"
+               asp-action="ApplyLeave"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyLeave" ? "active" : "")">
+                <i class="bi bi-calendar-plus"></i>
+                Apply for Leave
+            </a>
+
+            <a asp-controller="Employee"
                asp-action="ApplyOvertime"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyOvertime" ? "active" : "")">
                 <i class="bi bi-clock-history"></i>
-                Overtime
+                Apply for Overtime
             </a>
 
             <a asp-controller="Employee"
                asp-action="ApplyUndertime"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyUndertime" ? "active" : "")">
                 <i class="bi bi-clock"></i>
-                Undertime
+               Apply for Undertime
             </a>
 
             <div class="sidebar-label">ACCOUNT</div>
