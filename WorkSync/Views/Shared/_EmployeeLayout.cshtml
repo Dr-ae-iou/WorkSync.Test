@@ -16,13 +16,29 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
+@using WorkSync.Services
+@using System.Security.Claims
+@inject UserStore UserStore
+
 @{
     var displayName = User.Identity?.Name ?? "Employee";
+
+    var email = User.FindFirst(ClaimTypes.Email)?.Value ?? "";
+
+    var currentUser = UserStore.GetByEmail(email);
+
+    var profilePicture = currentUser?.ProfilePicture;
+
     var initials = string.Concat(
         displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                   .Take(2)
-                   .Select(p => char.ToUpper(p[0])));
-    if (string.IsNullOrEmpty(initials)) { initials = "E"; }
+            .Take(2)
+            .Select(p => char.ToUpper(p[0]))
+    );
+
+    if (string.IsNullOrEmpty(initials))
+    {
+        initials = "E";
+    }
 }
 
 <body>
@@ -65,7 +81,17 @@
             <div class="sidebar-label">ACCOUNT</div>
 
             <div class="dropup account-card">
-                <div class="account-avatar">@initials</div>
+                @if (!string.IsNullOrWhiteSpace(profilePicture))
+                {
+                    <img src="@profilePicture"
+                         alt="Profile Picture"
+                         class="account-avatar"
+                         style="object-fit: cover;" />
+                }
+                else
+                {
+                    <div class="account-avatar">@initials</div>
+                }
 
                 <div class="account-info">
                     <div class="account-name">@displayName</div>
