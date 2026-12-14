@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="WorkSync.Test/WorkSync.Test.csproj" Id="16ea93b4-0cfa-4caf-86a7-4e34d5d32e76" />
   <Project Path="WorkSync/WorkSync.csproj" />
 </Solution>
